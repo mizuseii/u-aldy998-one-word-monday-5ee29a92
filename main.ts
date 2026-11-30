@@ -29,6 +29,11 @@ function assertSingleWord(word: string): void {
   if (/\s/.test(word)) {
     throw new Error(`entry must be a single word: ${JSON.stringify(word)}`);
   }
+  // One word for Monday should read as a word, not a code or a number:
+  // letters only keeps the entry a clean single word on the board.
+  if (!/^[A-Za-z]+$/.test(word)) {
+    throw new Error(`entry must be letters only: ${JSON.stringify(word)}`);
+  }
 }
 
 assertSingleWord(WORD);
